@@ -18,7 +18,7 @@
 | `usage/FILED-EXAMPLE-brief-on-the-merits.pdf` | The filed exemplar (74 pages, text layer present). |
 | `usage/SOURCE.md` | Filer, case, docket, source URL and sha256 of the exemplar. |
 | `usage/INPUT-brief-on-the-merits.md` | The markdown sample (frontmatter contract below). |
-| `usage/OUTPUT-brief-on-the-merits.typst.pdf` | `sh tools/render.sh <this folder> usage/INPUT-brief-on-the-merits.md` (44 pages, US letter). |
+| `usage/OUTPUT-brief-on-the-merits.typst.pdf` | From the repository root: `bash tools/render.sh courts/first-circuit/new-hampshire/state/supreme-court/brief-on-the-merits usage/INPUT-brief-on-the-merits.md` (44 pages, US letter). The wrapper uses Bash options, so run it with `bash`, not `sh`. |
 | `usage/OUTPUT-brief-on-the-merits.latex.pdf` | The same sample through the latex engine. |
 
 ## Governing rules
@@ -31,7 +31,7 @@ Primary source: Rules of the Supreme Court of the State of New Hampshire, Rule 1
 | SCR 16(11) | "standard size typewriter characters or size 13 font", one side of each leaf (NH-FORM-003) | `size: 13`; footnotes also 13 pt (`footnote.size`) |
 | SCR 16(11) | "The lines of text shall be spaced at a setting of 1.5"; text left-aligned (NH-FORM-004) | `pitch.body: 22.45` (Word's 1.5 lines at 13 pt) for body, headings, quotations and the contents and authorities tables; body not justified |
 | SCR 16(11) | Pages numbered in sequence from the cover as page 1, Arabic numerals, contents and authorities included; the cover's number may be suppressed (NH-FORM-005) | `page_number: {align: center, from: 2}` |
-| SCR 16(11) | Briefs other than replies: 9,500 words, exclusive of the table of contents, tables of citations and any addendum (NH-FORM-006) | Not counted by the template; the filer states the count (the sample's conclusion states about 9,230 words). See Known gaps |
+| SCR 16(11) | Briefs other than replies: 9,500 words, exclusive of the table of contents, tables of citations and any addendum. In a cross-appeal, the moving party's opening and answering briefs stay at 9,500 words and the cross-appellant's opposing brief may run to 14,000 words, with the same exclusions (NH-FORM-006) | Not counted by the template; the filer states the count (the sample's conclusion states about 9,230 words). See Known gaps |
 | SCR 16(2) | Cover: court and docket number; case title; nature of the proceeding and court below; document title; names, addresses and NH Bar identification numbers of counsel; name of counsel to argue (NH-COVER-001) | `cover` blocks: `court`, `docket`, `case_title`, `proceeding`, `title`, `filed_by`, `counsel`, `argument` |
 | SCR 16(1); SCR-EF 11(b) | Cover colors (blue for the appealing party) apply to paper briefs; colored-cover and binding rules do not apply to electronic filings (NH-COVER-002, NH-ELEC-001) | Not produced (white PDF) |
 | SCR 16(3)(a)-(h) | Order: table of contents with page references and a table of authorities; questions presented; provisions involved; statement of the case and facts; summary of argument; argument; conclusion stating the relief sought; oral-argument statement; decisions below (NH-SEC-001) | `contents` and `authorities` on their own pages after the cover; the body sections come from the markdown in the filer's order |
@@ -90,7 +90,7 @@ Tier-2 findings: page 21 (OPEN, owned by the shared library), pages 1 and 2 (ACC
 
 1. Only one filed exemplar (one filer). EVAL-LOOP requires 2 or 3 exemplars from different filers to finish tier 2, so the tier-2 judgments above are provisional.
 2. Page 21: a heading followed by a block quotation moves to the next page as a unit and leaves a large gap. The fix belongs in `lib/typst/xdoc.typ`, which a unit PR may not change.
-3. The 9,500-word limit (SCR 16(11)) is not counted or enforced by the template; the default checks have no word-count check.
+3. The word limits (SCR 16(11): 9,500 words; 14,000 for a cross-appellant's opposing brief) are not counted or enforced by the template; the default checks have no word-count check.
 4. The cover has no separate field for the name of counsel to argue (SCR 16(2)(f)); the filer writes it in `argument`.
 5. The addendum of decisions below (SCR 16(3)(i)) is not transcribed in the sample.
 6. docx: BLOCKED (reason in `eval.yaml`).
