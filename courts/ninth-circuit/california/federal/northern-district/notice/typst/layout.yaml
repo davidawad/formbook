@@ -1,0 +1,11 @@
+# U.S. District Court for the Northern District of California (cand): a notice filed on its own (notice of appearance,
+# notice of special appearance, notice of withdrawal). Same pleading paper, cover, footer, headings and closing as the
+# motion brief (../../motion-brief/typst/layout.yaml, Civil L.R. 3-4, 7-2, 7-4), set by the shared document model
+# (lib/typst/xdoc.typ) so that docx/ and latex/ are generated from this one layout by `fb engines gen` (the earlier
+# hand-written typst template had no Word engine). See ../README.md.
+base: /courts/ninth-circuit/california/federal/northern-district/motion-brief/typst/layout.yaml
+# Civil L.R. 7-4(a)(2) (CAND-CONT-010): no table of contents or authorities; the text starts on page 1 under the
+# caption.
+tables_over: ~
+contents: ~
+authorities: ~
